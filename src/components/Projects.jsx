@@ -55,3 +55,29 @@ function ProjectCard({
     </div>
   );
 }
+
+function Projects() {
+  const myGithubUsername = 'aerazh';
+
+  const myProjectsList = [
+    {
+      id: 1,
+      title: 'My Long Weekend Special',
+      category: 'WebProg',
+      shortDescription:
+        'A creative 500+ word HTML5 journal website with inline CSS, an embedded Taylor Swift audio player, and a Halloween-themed photo archive.',
+      fullDescription:
+        'Built for our Basic HTML activity using semantic HTML5 elements and inline CSS. Designed with a spooky purple-and-amber Halloween aesthetic, it features a custom header banner, an embedded HTML5 audio soundtrack player ("I Knew It, I Knew You" by Taylor Swift), rounded story cards recounting a Timezone Halloween trip with my sisters, a tilted polaroid-style Weekend Archive collage, and a Scream Ghostface quote footer.',
+      techTags: ['HTML5', 'Inline CSS', 'HTML5 Audio', 'Creative Layout'],
+      imageUrl: './images/1.png',
+      galleryImages: [
+        './images/1.png',
+        './images/2.png',
+        './images/3.png',
+        './images/4.png',
+      ],
+      liveLink: '',
+      repoLink: 'https://github.com/aerazh',
+    }
+  ]
+}
