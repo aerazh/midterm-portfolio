@@ -22,7 +22,7 @@ function Navbar({ isDarkMode, handleToggleDarkMode }) {
           href="#home"
           className="font-serif text-2xl font-semibold tracking-tight text-[#2B2420] dark:text-[#F5EFE8]"
         >
-          lai<span className="text-[#C88A7A]">.</span>
+          aera<span className="text-[#C88A7A]">.</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
