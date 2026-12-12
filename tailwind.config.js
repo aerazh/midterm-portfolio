@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  // This lets us turn dark mode on and off using a CSS class
   darkMode: 'class',
   content: [
     "./index.html",
