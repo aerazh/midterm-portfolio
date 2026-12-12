@@ -78,6 +78,29 @@ function Projects() {
       ],
       liveLink: '',
       repoLink: 'https://github.com/aerazh',
+    },
+    {
+      id: 2,
+      title: 'Personal Profile Website (Box Model & Flexbox)',
+      category: 'WebProg',
+      shortDescription:
+        'A warm, multi-page personal profile site using inline, internal, and external CSS with Flexbox layouts and expandable skill cards.',
+      fullDescription:
+        'Created for our Basic CSS (Box Model & Flexbox) activity. This multi-page website opens with a sunlit ocean hero quote ("Even the longest journey begins under the same sun") and flows into a butter-yellow and espresso profile page, personal story, hobbies, goals & aspirations, an interactive Skill Set grid with hover/expand details, and a personal contact card.',
+      techTags: ['HTML5', 'CSS3', 'Box Model', 'Flexbox'],
+      imageUrl: './images/5.png',
+      galleryImages: [
+        './images/5.png',
+        './images/6.png',
+        './images/7.png',
+        './images/8.png',
+        './images/9.png',
+        './images/10.png',
+        './images/11.png',
+        './images/12.png',
+      ],
+      liveLink: '',
+      repoLink: 'https://github.com/aerazh',
     }
-  ]
+    ]
 }
