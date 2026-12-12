@@ -197,5 +197,36 @@ function Projects() {
       liveLink: '',
       repoLink: 'https://github.com/aerazh',
     },
+    {
+      id: 8,
+      title: 'WeSpend — Expense & Reimbursement System',
+      category: 'OutSystems',
+      shortDescription:
+        'An enterprise expense reimbursement web app built in OutSystems with role-based dashboards, approval workflows, and payment tracking.',
+      fullDescription:
+        'Developed in OutSystems by Group 3 (ITchyworms) to replace manual paper expense tracking. Features four role-based portals—Employee, Manager, Finance, and Admin—supporting receipt uploads, manager approval queues with mandatory rejection comments, finance payment processing, and admin management for employees, departments, expense categories, and payment methods (Bank Transfer, Cash, GCash, Payroll, PayMaya).',
+      techTags: [
+        'OutSystems',
+        'Role-Based Access',
+        'Approval Workflow',
+        'Admin Dashboard',
+      ],
+      imageUrl: './images/35.png',
+      galleryImages: [
+        './images/35.png',
+        './images/36.png',
+        './images/37.png',
+        './images/38.png',
+        './images/39.png',
+        './images/40.png',
+        './images/41.png',
+        './images/42.png',
+        './images/43.png',
+        './images/44.png',
+        './images/45.png',
+      ],
+      liveLink: '',
+      repoLink: '',
+    },
     ]
 }
