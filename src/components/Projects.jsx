@@ -101,6 +101,26 @@ function Projects() {
       ],
       liveLink: '',
       repoLink: 'https://github.com/aerazh',
+    },
+    {
+      id: 3,
+      title: 'Gloss & Gossip — Beauty & Fashion Blog',
+      category: 'WebProg',
+      shortDescription:
+        'A chic editorial beauty blog ("Pretty Lips & Unfiltered Tips") built with CSS Grid, mobile-first layouts, and a custom sidebar.',
+      fullDescription:
+        'Developed for Activity 3: CSS Grid and Mobile. Gloss & Gossip is a multi-page beauty and lifestyle blog spanning Home, Beauty Journal, and About pages. It uses CSS Grid and Flexbox to organize a 3-column Trending Now showcase, an Editor’s Pick feature, a creative sidebar with "Current Obsessions" and "Mirror Thoughts" quotes, and full editorial article views with a responsive hamburger menu.',
+      techTags: ['HTML5', 'CSS Grid', 'Mobile-First', 'Responsive Design'],
+      imageUrl: './images/13.png',
+      galleryImages: [
+        './images/13.png',
+        './images/14.png',
+        './images/15.png',
+        './images/16.png',
+        './images/17.png',
+      ],
+      liveLink: '',
+      repoLink: 'https://github.com/aerazh',
     }
     ]
 }
