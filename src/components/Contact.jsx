@@ -40,36 +40,36 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-[#E7DDD3] bg-[#F4EFE9] py-20 dark:border-[#302A25] dark:bg-[#1D1916]"
+      className="border-t border-[#EBD7DD] bg-[#F6ECEF] py-20 dark:border-[#452E37] dark:bg-[#23171C]"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 md:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#B85C75] dark:text-[#E69FB3]">
             Get In Touch
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#2B2420] dark:text-[#F5EFE8] sm:text-4xl">
+          <h2 className="mt-2 font-serif text-4xl font-semibold text-[#3B232B] dark:text-[#F9EEF2] sm:text-5xl">
             Let's create something lovely together.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#5C5149] dark:text-[#CFC5BC]">
+          <p className="mt-4 text-base leading-relaxed text-[#70525C] dark:text-[#D4BAC3]">
             Whether you want to collaborate on a project, talk about design, or
             just say hello, my inbox is always open.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 text-sm font-medium text-[#2B2420] dark:text-[#F5EFE8]">
-            <p className="text-[#5C5149] dark:text-[#CFC5BC]">
+          <div className="mt-8 flex flex-col gap-3 text-sm font-medium text-[#3B232B] dark:text-[#F9EEF2]">
+            <p className="text-[#70525C] dark:text-[#D4BAC3]">
               Location: Parañaque City, Philippines
             </p>
             <a
               href="mailto:laizamhidalgo@gmail.com"
-              className="hover:text-[#C88A7A]"
+              className="transition hover:text-[#B85C75] dark:hover:text-[#E69FB3]"
             >
-              E-mail: laizamhidalgo@gmail.com
+              Email: laizamhidalgo@gmail.com
             </a>
             <a
               href="https://github.com/aerazh"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#C88A7A]"
+              className="transition hover:text-[#B85C75] dark:hover:text-[#E69FB3]"
             >
               GitHub: github.com/aerazh
             </a>
@@ -77,7 +77,7 @@ function Contact() {
               href="https://www.linkedin.com/"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#C88A7A]"
+              className="transition hover:text-[#B85C75] dark:hover:text-[#E69FB3]"
             >
               LinkedIn: lzhidalgo@student.apc.edu.ph
             </a>
@@ -86,37 +86,37 @@ function Contact() {
 
         <form
           onSubmit={handleFormSubmit}
-          className="rounded-3xl border border-[#E7DDD3] bg-white p-6 shadow-sm dark:border-[#302A25] dark:bg-[#211C19] sm:p-8"
+          className="rounded-3xl border border-[#EBD7DD] bg-white p-6 shadow-sm dark:border-[#452E37] dark:bg-[#2B1D23] sm:p-8"
         >
           <div className="flex flex-col gap-4">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#5C5149] dark:text-[#CFC5BC]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#70525C] dark:text-[#D4BAC3]">
                 Your Name
               </label>
               <input
                 type="text"
                 value={senderName}
                 onChange={(event) => setSenderName(event.target.value)}
-                placeholder="Juan Dela Cruz"
-                className="w-full rounded-xl border border-[#DFD2C5] bg-[#FAF7F2] px-4 py-3 text-sm text-[#2B2420] outline-none focus:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#171412] dark:text-[#F5EFE8]"
+                placeholder="Liara Hidalgo"
+                className="w-full rounded-xl border border-[#EBD7DD] bg-[#FDF9FA] px-4 py-3 text-sm text-[#3B232B] outline-none focus:border-[#B85C75] dark:border-[#452E37] dark:bg-[#1A1115] dark:text-[#F9EEF2]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#5C5149] dark:text-[#CFC5BC]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#70525C] dark:text-[#D4BAC3]">
                 Email Address
               </label>
               <input
                 type="email"
                 value={senderEmail}
                 onChange={(event) => setSenderEmail(event.target.value)}
-                placeholder="jdlcruz@example.com"
-                className="w-full rounded-xl border border-[#DFD2C5] bg-[#FAF7F2] px-4 py-3 text-sm text-[#2B2420] outline-none focus:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#171412] dark:text-[#F5EFE8]"
+                placeholder="lzhidalgo@example.com"
+                className="w-full rounded-xl border border-[#EBD7DD] bg-[#FDF9FA] px-4 py-3 text-sm text-[#3B232B] outline-none focus:border-[#B85C75] dark:border-[#452E37] dark:bg-[#1A1115] dark:text-[#F9EEF2]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#5C5149] dark:text-[#CFC5BC]">
+              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#70525C] dark:text-[#D4BAC3]">
                 Message
               </label>
               <textarea
@@ -124,7 +124,7 @@ function Contact() {
                 value={senderMessage}
                 onChange={(event) => setSenderMessage(event.target.value)}
                 placeholder="Tell me about your project..."
-                className="w-full rounded-xl border border-[#DFD2C5] bg-[#FAF7F2] px-4 py-3 text-sm text-[#2B2420] outline-none focus:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#171412] dark:text-[#F5EFE8]"
+                className="w-full rounded-xl border border-[#EBD7DD] bg-[#FDF9FA] px-4 py-3 text-sm text-[#3B232B] outline-none focus:border-[#B85C75] dark:border-[#452E37] dark:bg-[#1A1115] dark:text-[#F9EEF2]"
               />
             </div>
 
@@ -142,7 +142,7 @@ function Contact() {
 
             <button
               type="submit"
-              className="mt-2 rounded-full bg-[#2B2420] py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:bg-[#C88A7A] dark:bg-[#E5A998] dark:text-[#171412] dark:hover:bg-[#F5EFE8]"
+              className="mt-2 rounded-full bg-[#B85C75] py-3.5 text-sm font-semibold text-white transition hover:bg-[#943B54] active:scale-95 dark:bg-[#E69FB3] dark:text-[#1A1115] dark:hover:bg-[#F9EEF2]"
             >
               Send Message
             </button>

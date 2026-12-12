@@ -9,8 +9,8 @@ function ProjectCard({
   onOpenDetails,
 }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-[#E7DDD3] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-[#302A25] dark:bg-[#211C19]">
-      <div className="h-52 w-full overflow-hidden bg-[#EFE6DD] dark:bg-[#2B2420]">
+    <div className="flex flex-col overflow-hidden rounded-3xl border border-[#EBD7DD] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-[#452E37] dark:bg-[#2B1D23]">
+      <div className="h-52 w-full overflow-hidden bg-[#F6ECEF] dark:bg-[#23171C]">
         <img
           src={imageUrl}
           alt={title}
@@ -19,15 +19,15 @@ function ProjectCard({
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <span className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+        <span className="text-xs font-semibold uppercase tracking-widest text-[#B85C75] dark:text-[#E69FB3]">
           {category}
         </span>
 
-        <h3 className="mt-2 font-serif text-2xl font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
+        <h3 className="mt-2 font-serif text-2xl font-semibold text-[#3B232B] dark:text-[#F9EEF2]">
           {title}
         </h3>
 
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#5C5149] dark:text-[#CFC5BC]">
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-[#70525C] dark:text-[#D4BAC3]">
           {shortDescription}
         </p>
 
@@ -36,7 +36,7 @@ function ProjectCard({
             return (
               <span
                 key={index}
-                className="rounded-full bg-[#F7EBE7] px-3 py-1 text-xs font-medium text-[#8C4F41] dark:bg-[#312521] dark:text-[#E5A998]"
+                className="rounded-full bg-[#F9E6EC] px-3 py-1 text-xs font-medium text-[#943B54] dark:bg-[#3D2630] dark:text-[#F2B8C8]"
               >
                 {tag}
               </span>
@@ -47,7 +47,7 @@ function ProjectCard({
         <button
           type="button"
           onClick={onOpenDetails}
-          className="mt-6 w-full rounded-full border border-[#2B2420] py-2.5 text-sm font-semibold text-[#2B2420] transition hover:bg-[#2B2420] hover:text-[#FAF7F2] dark:border-[#E5A998] dark:text-[#E5A998] dark:hover:bg-[#E5A998] dark:hover:text-[#171412]"
+          className="mt-6 w-full rounded-full border border-[#B85C75] py-2.5 text-sm font-semibold text-[#B85C75] transition hover:bg-[#B85C75] hover:text-white active:scale-95 dark:border-[#E69FB3] dark:text-[#E69FB3] dark:hover:bg-[#E69FB3] dark:hover:text-[#1A1115]"
         >
           View Project Details
         </button>
@@ -233,7 +233,7 @@ function Projects() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchText, setSearchText] = useState('');
 
-  const [selectedProjectModal, setSelectedProjectModal] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const [githubRepos, setGithubRepos] = useState([]);
   const [isLoadingRepos, setIsLoadingRepos] = useState(true);
@@ -265,6 +265,101 @@ function Projects() {
     fetchMyGithubRepos();
   }, []);
 
+  function handleOpenProjectTab(project) {
+    setSelectedProject(project);
+    const projectsSection = document.getElementById('projects');
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  if (selectedProject !== null) {
+    return (
+      <section id="projects" className="mx-auto max-w-5xl px-6 py-20">
+        <button
+          type="button"
+          onClick={() => setSelectedProject(null)}
+          className="rounded-full border border-[#EBD7DD] bg-white px-5 py-2.5 text-xs font-semibold text-[#3B232B] shadow-sm transition hover:border-[#B85C75] hover:bg-[#F9E6EC] hover:text-[#943B54] active:scale-95 dark:border-[#452E37] dark:bg-[#2B1D23] dark:text-[#F9EEF2] dark:hover:bg-[#3D2630]"
+        >
+          ← Back to All Projects
+        </button>
+
+        <div className="mt-8 rounded-3xl border border-[#EBD7DD] bg-white p-6 shadow-sm dark:border-[#452E37] dark:bg-[#2B1D23] sm:p-10">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#B85C75] dark:text-[#E69FB3]">
+            {selectedProject.category}
+          </span>
+
+          <h2 className="mt-2 font-serif text-4xl font-semibold text-[#3B232B] dark:text-[#F9EEF2] sm:text-5xl">
+            {selectedProject.title}
+          </h2>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {selectedProject.techTags.map((tag, index) => {
+              return (
+                <span
+                  key={index}
+                  className="rounded-full bg-[#F9E6EC] px-4 py-1.5 text-xs font-medium text-[#943B54] dark:bg-[#3D2630] dark:text-[#F2B8C8]"
+                >
+                  {tag}
+                </span>
+              );
+            })}
+          </div>
+
+          <p className="mt-6 text-base leading-relaxed text-[#70525C] dark:text-[#D4BAC3]">
+            {selectedProject.fullDescription}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-4">
+            {selectedProject.liveLink !== '' && (
+              <a
+                href={selectedProject.liveLink}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[#B85C75] px-7 py-3 text-xs font-semibold text-white transition hover:bg-[#943B54] active:scale-95 dark:bg-[#E69FB3] dark:text-[#1A1115]"
+              >
+                View Prototype / Live
+              </a>
+            )}
+
+            {selectedProject.repoLink !== '' && (
+              <a
+                href={selectedProject.repoLink}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-[#EBD7DD] bg-[#FDF9FA] px-7 py-3 text-xs font-semibold text-[#3B232B] transition hover:border-[#B85C75] hover:bg-[#F9E6EC] hover:text-[#943B54] active:scale-95 dark:border-[#452E37] dark:bg-[#23171C] dark:text-[#F9EEF2]"
+              >
+                GitHub Repository
+              </a>
+            )}
+          </div>
+
+          <div className="mt-10">
+            <h3 className="font-serif text-2xl font-semibold text-[#3B232B] dark:text-[#F9EEF2]">
+              Project Screenshots ({selectedProject.galleryImages.length})
+            </h3>
+            <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {selectedProject.galleryImages.map((picPath, index) => {
+                return (
+                  <div
+                    key={index}
+                    className="overflow-hidden rounded-2xl border border-[#EBD7DD] bg-[#FDF9FA] dark:border-[#452E37] dark:bg-[#1A1115]"
+                  >
+                    <img
+                      src={picPath}
+                      alt={`${selectedProject.title} screenshot ${index + 1}`}
+                      className="w-full object-cover"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   const filteredProjects = myProjectsList.filter((project) => {
     let matchesCategory = false;
     if (selectedCategory === 'All') {
@@ -293,10 +388,10 @@ function Projects() {
     <section id="projects" className="mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#B85C75] dark:text-[#E69FB3]">
             Selected Works
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#2B2420] dark:text-[#F5EFE8] sm:text-4xl">
+          <h2 className="mt-2 font-serif text-4xl font-semibold text-[#3B232B] dark:text-[#F9EEF2] sm:text-5xl">
             Projects Showcase
           </h2>
         </div>
@@ -307,7 +402,7 @@ function Projects() {
             placeholder="Search projects..."
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
-            className="w-full rounded-full border border-[#DFD2C5] bg-white px-5 py-2.5 text-sm text-[#2B2420] outline-none focus:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#211C19] dark:text-[#F5EFE8]"
+            className="w-full rounded-full border border-[#EBD7DD] bg-white px-5 py-2.5 text-sm text-[#3B232B] outline-none focus:border-[#B85C75] dark:border-[#452E37] dark:bg-[#2B1D23] dark:text-[#F9EEF2]"
           />
         </div>
       </div>
@@ -322,8 +417,8 @@ function Projects() {
               onClick={() => setSelectedCategory(categoryName)}
               className={
                 isActive === true
-                  ? 'rounded-full bg-[#2B2420] px-5 py-2 text-xs font-semibold text-[#FAF7F2] dark:bg-[#E5A998] dark:text-[#171412]'
-                  : 'rounded-full border border-[#DFD2C5] bg-white px-5 py-2 text-xs font-semibold text-[#5C5149] transition hover:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#211C19] dark:text-[#CFC5BC]'
+                  ? 'rounded-full bg-[#B85C75] px-5 py-2 text-xs font-semibold text-white transition active:scale-95 dark:bg-[#E69FB3] dark:text-[#1A1115]'
+                  : 'rounded-full border border-[#EBD7DD] bg-white px-5 py-2 text-xs font-semibold text-[#70525C] transition hover:border-[#B85C75] hover:bg-[#F9E6EC] hover:text-[#943B54] active:scale-95 dark:border-[#452E37] dark:bg-[#2B1D23] dark:text-[#D4BAC3]'
               }
             >
               {categoryName}
@@ -333,7 +428,7 @@ function Projects() {
       </div>
 
       {filteredProjects.length === 0 ? (
-        <p className="mt-12 text-center text-sm text-[#6E6259] dark:text-[#B8ACA2]">
+        <p className="mt-12 text-center text-sm text-[#70525C] dark:text-[#D4BAC3]">
           No projects matched your search. Try clearing the search box!
         </p>
       ) : (
@@ -347,23 +442,23 @@ function Projects() {
                 shortDescription={project.shortDescription}
                 techTags={project.techTags}
                 imageUrl={project.imageUrl}
-                onOpenDetails={() => setSelectedProjectModal(project)}
+                onOpenDetails={() => handleOpenProjectTab(project)}
               />
             );
           })}
         </div>
       )}
 
-      <div className="mt-20 rounded-3xl border border-[#E7DDD3] bg-[#F4EFE9] p-8 dark:border-[#302A25] dark:bg-[#1D1916]">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+      <div className="mt-20 rounded-3xl border border-[#EBD7DD] bg-[#F6ECEF] p-8 dark:border-[#452E37] dark:bg-[#23171C]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#B85C75] dark:text-[#E69FB3]">
           Live from GitHub API (@{myGithubUsername})
         </p>
-        <h3 className="mt-1 font-serif text-2xl font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
+        <h3 className="mt-1 font-serif text-3xl font-semibold text-[#3B232B] dark:text-[#F9EEF2]">
           Recent Repositories
         </h3>
 
         {isLoadingRepos === true && (
-          <p className="mt-4 text-sm text-[#6E6259] dark:text-[#B8ACA2]">
+          <p className="mt-4 text-sm text-[#70525C] dark:text-[#D4BAC3]">
             Loading repositories from GitHub...
           </p>
         )}
@@ -383,12 +478,12 @@ function Projects() {
                   href={repo.html_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-2xl border border-[#E7DDD3] bg-white p-5 transition hover:border-[#C88A7A] dark:border-[#302A25] dark:bg-[#241F1C]"
+                  className="rounded-2xl border border-[#EBD7DD] bg-white p-5 transition hover:border-[#B85C75] hover:shadow-md dark:border-[#452E37] dark:bg-[#2B1D23] dark:hover:border-[#E69FB3]"
                 >
-                  <h4 className="font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
+                  <h4 className="font-semibold text-[#3B232B] dark:text-[#F9EEF2]">
                     {repo.name}
                   </h4>
-                  <p className="mt-1 text-xs text-[#6E6259] dark:text-[#B8ACA2]">
+                  <p className="mt-1 text-xs text-[#70525C] dark:text-[#D4BAC3]">
                     {repo.description
                       ? repo.description
                       : 'No description provided on GitHub.'}
@@ -399,95 +494,6 @@ function Projects() {
           </div>
         )}
       </div>
-
-      {selectedProjectModal !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E7DDD3] bg-[#FAF7F2] p-6 shadow-2xl dark:border-[#302A25] dark:bg-[#211C19] sm:p-8">
-            <button
-              type="button"
-              onClick={() => setSelectedProjectModal(null)}
-              className="absolute right-5 top-5 rounded-full border border-[#DFD2C5] px-3 py-1 text-xs font-semibold text-[#2B2420] dark:border-[#3D352E] dark:text-[#F5EFE8]"
-            >
-              Close
-            </button>
-
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
-              {selectedProjectModal.category}
-            </span>
-
-            <h3 className="mt-2 pr-12 font-serif text-2xl font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
-              {selectedProjectModal.title}
-            </h3>
-
-            <img
-              src={selectedProjectModal.imageUrl}
-              alt={selectedProjectModal.title}
-              className="mt-4 h-60 w-full rounded-2xl object-cover"
-            />
-
-            <p className="mt-4 text-sm leading-relaxed text-[#5C5149] dark:text-[#CFC5BC]">
-              {selectedProjectModal.fullDescription}
-            </p>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {selectedProjectModal.techTags.map((tag, index) => {
-                return (
-                  <span
-                    key={index}
-                    className="rounded-full bg-[#F7EBE7] px-3 py-1 text-xs font-medium text-[#8C4F41] dark:bg-[#312521] dark:text-[#E5A998]"
-                  >
-                    {tag}
-                  </span>
-                );
-              })}
-            </div>
-
-            {selectedProjectModal.galleryImages.length > 1 && (
-              <div className="mt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#5C5149] dark:text-[#CFC5BC]">
-                  Project Screenshots ({selectedProjectModal.galleryImages.length})
-                </p>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {selectedProjectModal.galleryImages.map((picPath, index) => {
-                    return (
-                      <img
-                        key={index}
-                        src={picPath}
-                        alt={`${selectedProjectModal.title} screenshot ${index + 1}`}
-                        className="h-28 w-full rounded-xl border border-[#DFD2C5] object-cover dark:border-[#3D352E]"
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {selectedProjectModal.liveLink !== '' && (
-                <a
-                  href={selectedProjectModal.liveLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 rounded-full bg-[#2B2420] py-2.5 text-center text-xs font-semibold text-[#FAF7F2] dark:bg-[#E5A998] dark:text-[#171412]"
-                >
-                  View Prototype / Live
-                </a>
-              )}
-
-              {selectedProjectModal.repoLink !== '' && (
-                <a
-                  href={selectedProjectModal.repoLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 rounded-full border border-[#DFD2C5] py-2.5 text-center text-xs font-semibold text-[#2B2420] dark:border-[#3D352E] dark:text-[#F5EFE8]"
-                >
-                  GitHub Repository
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
