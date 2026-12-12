@@ -163,5 +163,25 @@ function Projects() {
       liveLink: '',
       repoLink: 'https://github.com/aerazh',
     },
+    {
+      id: 6,
+      title: 'HERSPACE — ReactJS Interactive Web App',
+      category: 'WebProg',
+      shortDescription:
+        'A full component-based rebuild of HERSPACE using React, Vite, and Tailwind CSS with props, .map(), and interactive useState.',
+      fullDescription:
+        'Rebuilt the HERSPACE prototype into a modern ReactJS + Vite + Tailwind CSS application. Organized into reusable components inside src/components/ with props destructuring, dynamic array rendering via .map(), and interactive state management using useState across the Home dashboard, categorized To-Do tasks, Weekly schedule grid, Stories feed, and Community discussions.',
+      techTags: ['ReactJS', 'Vite', 'Tailwind CSS', 'useState & Props'],
+      imageUrl: './images/29.png',
+      galleryImages: [
+        './images/29.png',
+        './images/30.png',
+        './images/31.png',
+        './images/32.png',
+        './images/33.png',
+      ],
+      liveLink: '',
+      repoLink: 'https://github.com/aerazh/herspace.git',
+    },
     ]
 }
