@@ -45,7 +45,7 @@ function Hero() {
 
             <div className="relative overflow-hidden rounded-t-full rounded-b-3xl border-2 border-[#DFD2C5] bg-white shadow-xl dark:border-[#3D352E] dark:bg-[#241F1C]">
               <img
-                src="./images/me.jpeg"
+                src="./images/me.jpg"
                 alt="Portrait of Liara Hidalgo"
                 className="h-96 w-full object-cover"
               />
