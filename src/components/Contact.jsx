@@ -63,7 +63,7 @@ function Contact() {
               href="mailto:laizamhidalgo@gmail.com"
               className="hover:text-[#C88A7A]"
             >
-              Email: laizamhidalgo@gmail.com
+              E-mail: laizamhidalgo@gmail.com
             </a>
             <a
               href="https://github.com/aerazh"
