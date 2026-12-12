@@ -238,3 +238,29 @@ function Projects() {
   const [githubRepos, setGithubRepos] = useState([]);
   const [isLoadingRepos, setIsLoadingRepos] = useState(true);
   const [repoErrorMessage, setRepoErrorMessage] = useState('');
+
+  useEffect(() => {
+    async function fetchMyGithubRepos() {
+      try {
+        setIsLoadingRepos(true);
+        setRepoErrorMessage('');
+
+        const response = await fetch(
+          `https://api.github.com/users/${myGithubUsername}/repos?sort=updated&per_page=4`
+        );
+
+        if (!response.ok) {
+          throw new Error('Could not load GitHub repositories right now.');
+        }
+
+        const data = await response.json();
+        setGithubRepos(data);
+      } catch (error) {
+        setRepoErrorMessage(error.message);
+      } finally {
+        setIsLoadingRepos(false);
+      }
+    }
+
+    fetchMyGithubRepos();
+  }, []);
