@@ -121,6 +121,27 @@ function Projects() {
       ],
       liveLink: '',
       repoLink: 'https://github.com/aerazh',
-    }
+    },
+    {
+      id: 4,
+      title: 'HERSPACE — UI/UX Mobile App Design',
+      category: 'USERDES',
+      shortDescription:
+        'A female-centered productivity and wellness mobile app prototype in Canva, backed by user personas and three rounds of usability testing.',
+      fullDescription:
+        'Created as our USERDES capstone design project ("for every woman you are becoming"). Built around the user persona Hannah Santos to help women reduce mental load and information fragmentation. The prototype integrates five modules—Her Home, Her Tasks, Her Week, Her Stories, and Her Community—and went through three iterative rounds of user testing and visual hierarchy refinements documented in our UI/UX research paper.',
+      techTags: ['Canva', 'UI/UX Research', 'User Persona', 'Usability Testing'],
+      imageUrl: './images/18.png',
+      galleryImages: [
+        './images/18.png',
+        './images/19.png',
+        './images/20.png',
+        './images/21.png',
+        './images/22.png',
+        './images/23.png',
+      ],
+      liveLink: 'https://canva.link/bdqo1ymvo2l4eki',
+      repoLink: '',
+    },
     ]
 }
