@@ -7,7 +7,6 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
-  // Check localStorage when the website first opens
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem('myPortfolioTheme');
     if (savedTheme === 'dark') {
@@ -17,7 +16,6 @@ function App() {
     }
   });
 
-  // Whenever isDarkMode changes, update the <html> tag and save to localStorage
   useEffect(() => {
     const htmlElement = document.documentElement;
 
@@ -30,7 +28,6 @@ function App() {
     }
   }, [isDarkMode]);
 
-  // Function to flip between dark and light mode
   function handleToggleDarkMode() {
     if (isDarkMode === true) {
       setIsDarkMode(false);
