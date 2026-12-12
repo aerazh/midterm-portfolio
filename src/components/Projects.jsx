@@ -228,8 +228,8 @@ function Projects() {
       liveLink: '',
       repoLink: '',
     },
-    ]
-}
+  ];
+
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchText, setSearchText] = useState('');
 
@@ -264,3 +264,232 @@ function Projects() {
 
     fetchMyGithubRepos();
   }, []);
+
+  const filteredProjects = myProjectsList.filter((project) => {
+    let matchesCategory = false;
+    if (selectedCategory === 'All') {
+      matchesCategory = true;
+    } else if (project.category === selectedCategory) {
+      matchesCategory = true;
+    }
+
+    const lowerSearch = searchText.toLowerCase();
+    const lowerTitle = project.title.toLowerCase();
+    const lowerDesc = project.shortDescription.toLowerCase();
+
+    let matchesSearch = false;
+    if (lowerTitle.includes(lowerSearch) || lowerDesc.includes(lowerSearch)) {
+      matchesSearch = true;
+    }
+
+    if (matchesCategory === true && matchesSearch === true) {
+      return true;
+    } else {
+      return false;
+    }
+  });
+
+  return (
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-20">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+            Selected Works
+          </p>
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#2B2420] dark:text-[#F5EFE8] sm:text-4xl">
+            Projects Showcase
+          </h2>
+        </div>
+
+        <div className="w-full md:w-72">
+          <input
+            type="text"
+            placeholder="Search projects..."
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+            className="w-full rounded-full border border-[#DFD2C5] bg-white px-5 py-2.5 text-sm text-[#2B2420] outline-none focus:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#211C19] dark:text-[#F5EFE8]"
+          />
+        </div>
+      </div>
+
+      <div className="mt-8 flex flex-wrap gap-3">
+        {['All', 'WebProg', 'USERDES', 'OutSystems'].map((categoryName) => {
+          const isActive = selectedCategory === categoryName;
+          return (
+            <button
+              key={categoryName}
+              type="button"
+              onClick={() => setSelectedCategory(categoryName)}
+              className={
+                isActive === true
+                  ? 'rounded-full bg-[#2B2420] px-5 py-2 text-xs font-semibold text-[#FAF7F2] dark:bg-[#E5A998] dark:text-[#171412]'
+                  : 'rounded-full border border-[#DFD2C5] bg-white px-5 py-2 text-xs font-semibold text-[#5C5149] transition hover:border-[#C88A7A] dark:border-[#3D352E] dark:bg-[#211C19] dark:text-[#CFC5BC]'
+              }
+            >
+              {categoryName}
+            </button>
+          );
+        })}
+      </div>
+
+      {filteredProjects.length === 0 ? (
+        <p className="mt-12 text-center text-sm text-[#6E6259] dark:text-[#B8ACA2]">
+          No projects matched your search. Try clearing the search box!
+        </p>
+      ) : (
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.map((project) => {
+            return (
+              <ProjectCard
+                key={project.id}
+                title={project.title}
+                category={project.category}
+                shortDescription={project.shortDescription}
+                techTags={project.techTags}
+                imageUrl={project.imageUrl}
+                onOpenDetails={() => setSelectedProjectModal(project)}
+              />
+            );
+          })}
+        </div>
+      )}
+
+      <div className="mt-20 rounded-3xl border border-[#E7DDD3] bg-[#F4EFE9] p-8 dark:border-[#302A25] dark:bg-[#1D1916]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+          Live from GitHub API (@{myGithubUsername})
+        </p>
+        <h3 className="mt-1 font-serif text-2xl font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
+          Recent Repositories
+        </h3>
+
+        {isLoadingRepos === true && (
+          <p className="mt-4 text-sm text-[#6E6259] dark:text-[#B8ACA2]">
+            Loading repositories from GitHub...
+          </p>
+        )}
+
+        {repoErrorMessage !== '' && (
+          <p className="mt-4 text-sm text-red-600 dark:text-red-400">
+            Error: {repoErrorMessage}
+          </p>
+        )}
+
+        {isLoadingRepos === false && repoErrorMessage === '' && (
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {githubRepos.map((repo) => {
+              return (
+                <a
+                  key={repo.id}
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-2xl border border-[#E7DDD3] bg-white p-5 transition hover:border-[#C88A7A] dark:border-[#302A25] dark:bg-[#241F1C]"
+                >
+                  <h4 className="font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
+                    {repo.name}
+                  </h4>
+                  <p className="mt-1 text-xs text-[#6E6259] dark:text-[#B8ACA2]">
+                    {repo.description
+                      ? repo.description
+                      : 'No description provided on GitHub.'}
+                  </p>
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {selectedProjectModal !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#E7DDD3] bg-[#FAF7F2] p-6 shadow-2xl dark:border-[#302A25] dark:bg-[#211C19] sm:p-8">
+            <button
+              type="button"
+              onClick={() => setSelectedProjectModal(null)}
+              className="absolute right-5 top-5 rounded-full border border-[#DFD2C5] px-3 py-1 text-xs font-semibold text-[#2B2420] dark:border-[#3D352E] dark:text-[#F5EFE8]"
+            >
+              Close
+            </button>
+
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#C88A7A]">
+              {selectedProjectModal.category}
+            </span>
+
+            <h3 className="mt-2 pr-12 font-serif text-2xl font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
+              {selectedProjectModal.title}
+            </h3>
+
+            <img
+              src={selectedProjectModal.imageUrl}
+              alt={selectedProjectModal.title}
+              className="mt-4 h-60 w-full rounded-2xl object-cover"
+            />
+
+            <p className="mt-4 text-sm leading-relaxed text-[#5C5149] dark:text-[#CFC5BC]">
+              {selectedProjectModal.fullDescription}
+            </p>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {selectedProjectModal.techTags.map((tag, index) => {
+                return (
+                  <span
+                    key={index}
+                    className="rounded-full bg-[#F7EBE7] px-3 py-1 text-xs font-medium text-[#8C4F41] dark:bg-[#312521] dark:text-[#E5A998]"
+                  >
+                    {tag}
+                  </span>
+                );
+              })}
+            </div>
+
+            {selectedProjectModal.galleryImages.length > 1 && (
+              <div className="mt-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#5C5149] dark:text-[#CFC5BC]">
+                  Project Screenshots ({selectedProjectModal.galleryImages.length})
+                </p>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {selectedProjectModal.galleryImages.map((picPath, index) => {
+                    return (
+                      <img
+                        key={index}
+                        src={picPath}
+                        alt={`${selectedProjectModal.title} screenshot ${index + 1}`}
+                        className="h-28 w-full rounded-xl border border-[#DFD2C5] object-cover dark:border-[#3D352E]"
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              {selectedProjectModal.liveLink !== '' && (
+                <a
+                  href={selectedProjectModal.liveLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 rounded-full bg-[#2B2420] py-2.5 text-center text-xs font-semibold text-[#FAF7F2] dark:bg-[#E5A998] dark:text-[#171412]"
+                >
+                  View Prototype / Live
+                </a>
+              )}
+
+              {selectedProjectModal.repoLink !== '' && (
+                <a
+                  href={selectedProjectModal.repoLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 rounded-full border border-[#DFD2C5] py-2.5 text-center text-xs font-semibold text-[#2B2420] dark:border-[#3D352E] dark:text-[#F5EFE8]"
+                >
+                  GitHub Repository
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default Projects;
