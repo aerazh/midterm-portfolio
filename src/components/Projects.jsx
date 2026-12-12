@@ -230,3 +230,11 @@ function Projects() {
     },
     ]
 }
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchText, setSearchText] = useState('');
+
+  const [selectedProjectModal, setSelectedProjectModal] = useState(null);
+
+  const [githubRepos, setGithubRepos] = useState([]);
+  const [isLoadingRepos, setIsLoadingRepos] = useState(true);
+  const [repoErrorMessage, setRepoErrorMessage] = useState('');
