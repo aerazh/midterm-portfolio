@@ -143,5 +143,25 @@ function Projects() {
       liveLink: 'https://canva.link/bdqo1ymvo2l4eki',
       repoLink: '',
     },
+    {
+      id: 5,
+      title: 'HERSPACE — Bootstrap Static Website',
+      category: 'WebProg',
+      shortDescription:
+        'A static HTML/CSS recreation of the HERSPACE UI/UX prototype built using 7+ Bootstrap components and responsive utilities.',
+      fullDescription:
+        'Built for Activity 4: Bootstrap, translating our USERDES HERSPACE wireframes into a static multi-screen web interface. Preserves the calming rose, sage green, and cream palette using Bootstrap grid layouts, cards, progress indicators, badges, navigation bars, and utility classes across Home, Tasks, Week, Stories, and Community views.',
+      techTags: ['HTML5', 'CSS3', 'Bootstrap 5', 'Responsive Utilities'],
+      imageUrl: './images/24.png',
+      galleryImages: [
+        './images/24.png',
+        './images/25.png',
+        './images/26.png',
+        './images/27.png',
+        './images/28.png',
+      ],
+      liveLink: '',
+      repoLink: 'https://github.com/aerazh',
+    },
     ]
 }
