@@ -4,7 +4,7 @@ function SkillGroupCard({ category, skills }) {
   return (
     <div className="rounded-2xl border border-[#E7DDD3] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#302A25] dark:bg-[#211C19]">
       <p className="text-xs font-semibold uppercase tracking-wider text-[#C88A7A]">
-       Category
+       Core Category
       </p>
       <h3 className="mt-1 font-serif text-xl font-semibold text-[#2B2420] dark:text-[#F5EFE8]">
         {category}
