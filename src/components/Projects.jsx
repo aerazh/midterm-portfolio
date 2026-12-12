@@ -183,5 +183,19 @@ function Projects() {
       liveLink: '',
       repoLink: 'https://github.com/aerazh/herspace.git',
     },
+    {
+      id: 7,
+      title: 'My Ledger — Dreamy Expense Tracker',
+      category: 'WebProg',
+      shortDescription:
+        'A periwinkle-themed Vanilla JavaScript expense portfolio and daily allowance tracker using ES6 array methods and DOM updates.',
+      fullDescription:
+        'Built for our Mini Expense Tracker JavaScript activity using a clean 2-file setup (index.html and script.js). Users can log purchases with custom categories (Food & Cafe, Chauffeur & Rides, Boutique & Other) and Purchase Moods ("Treat Yourself", "Daily Essential", "Aesthetic Investment"), filter statements by category, and watch a live Daily Allowance Meter track spending against a ₱2,000.00 limit using ES6 spread, destructuring, .filter(), .map(), and .reduce().',
+      techTags: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'ES6 Array Methods'],
+      imageUrl: './images/34.png',
+      galleryImages: ['./images/34.png'],
+      liveLink: '',
+      repoLink: 'https://github.com/aerazh',
+    },
     ]
 }
