@@ -8,7 +8,7 @@ function Footer() {
           Liara Z. Hidalgo<span className="text-[#B85C75] dark:text-[#E69FB3]">.</span>
         </p>
         <p className="mt-2 text-xs text-[#70525C] dark:text-[#D4BAC3]">
-          Designed & Built with React, Vite & Tailwind CSS.
+          Bachelor of Science in Information Technology
         </p>
       </div>
     </footer>

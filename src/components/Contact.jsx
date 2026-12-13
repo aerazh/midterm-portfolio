@@ -45,7 +45,7 @@ function Contact() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 md:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-[#B85C75] dark:text-[#E69FB3]">
-            Get In Touch
+            ✦ Get In Touch
           </p>
           <h2 className="mt-2 font-serif text-4xl font-semibold text-[#3B232B] dark:text-[#F9EEF2] sm:text-5xl">
             Let's create something lovely together.
@@ -86,8 +86,19 @@ function Contact() {
 
         <form
           onSubmit={handleFormSubmit}
-          className="rounded-3xl border border-[#EBD7DD] bg-white p-6 shadow-sm dark:border-[#452E37] dark:bg-[#2B1D23] sm:p-8"
+          className="relative overflow-hidden rounded-3xl border border-[#EBD7DD] bg-white p-6 shadow-lg shadow-[#B85C75]/10 dark:border-[#452E37] dark:bg-[#2B1D23] sm:p-8"
         >
+          <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-[#E69FB3] via-[#F2C6B4] to-[#B85C75]" />
+
+          <div className="mb-5 flex items-center justify-between pt-1">
+            <span className="font-serif text-2xl font-semibold italic text-[#3B232B] dark:text-[#F9EEF2]">
+              Send a Note
+            </span>
+            <span className="rounded-full bg-[#F9E6EC] px-3 py-1 font-serif text-xs font-semibold italic text-[#943B54] dark:bg-[#3D2630] dark:text-[#F2B8C8]">
+              LZH ✦
+            </span>
+          </div>
+
           <div className="flex flex-col gap-4">
             <div>
               <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#70525C] dark:text-[#D4BAC3]">
@@ -142,7 +153,7 @@ function Contact() {
 
             <button
               type="submit"
-              className="mt-2 rounded-full bg-[#B85C75] py-3.5 text-sm font-semibold text-white transition hover:bg-[#943B54] active:scale-95 dark:bg-[#E69FB3] dark:text-[#1A1115] dark:hover:bg-[#F9EEF2]"
+              className="mt-2 rounded-full bg-gradient-to-r from-[#B85C75] to-[#9E4760] py-3.5 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 active:scale-95 dark:from-[#E69FB3] dark:to-[#D4829A] dark:text-[#1A1115]"
             >
               Send Message
             </button>

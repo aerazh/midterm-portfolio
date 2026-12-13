@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 function ProjectCard({
+  projectNumber,
   title,
   category,
   shortDescription,
@@ -9,13 +10,16 @@ function ProjectCard({
   onOpenDetails,
 }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-[#EBD7DD] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-[#452E37] dark:bg-[#2B1D23]">
-      <div className="h-52 w-full overflow-hidden bg-[#F6ECEF] dark:bg-[#23171C]">
+    <div className="group flex flex-col overflow-hidden rounded-3xl border border-[#EBD7DD] bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#D99BB0] hover:shadow-xl hover:shadow-[#B85C75]/15 dark:border-[#452E37] dark:bg-[#2B1D23] dark:hover:border-[#E69FB3]">
+      <div className="relative h-52 w-full overflow-hidden bg-[#F6ECEF] dark:bg-[#23171C]">
         <img
           src={imageUrl}
           alt={title}
-          className="h-full w-full object-cover transition duration-500 hover:scale-105"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
+        <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/85 px-3 py-1 font-serif text-xs font-semibold italic text-[#3B232B] shadow-sm backdrop-blur-md dark:border-[#593643] dark:bg-[#1A1115]/85 dark:text-[#F9EEF2]">
+          No. 0{projectNumber}
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
@@ -47,9 +51,9 @@ function ProjectCard({
         <button
           type="button"
           onClick={onOpenDetails}
-          className="mt-6 w-full rounded-full border border-[#B85C75] py-2.5 text-sm font-semibold text-[#B85C75] transition hover:bg-[#B85C75] hover:text-white active:scale-95 dark:border-[#E69FB3] dark:text-[#E69FB3] dark:hover:bg-[#E69FB3] dark:hover:text-[#1A1115]"
+          className="mt-6 w-full rounded-full border border-[#B85C75] py-2.5 text-sm font-semibold text-[#B85C75] transition hover:bg-gradient-to-r hover:from-[#B85C75] hover:to-[#9E4760] hover:text-white active:scale-95 dark:border-[#E69FB3] dark:text-[#E69FB3] dark:hover:from-[#E69FB3] dark:hover:to-[#D4829A] dark:hover:text-[#1A1115]"
         >
-          View Project Details
+          View Project Details →
         </button>
       </div>
     </div>
@@ -437,6 +441,7 @@ function Projects() {
             return (
               <ProjectCard
                 key={project.id}
+                projectNumber={project.id}
                 title={project.title}
                 category={project.category}
                 shortDescription={project.shortDescription}
